@@ -8,15 +8,18 @@ function greet() {
 function answer() {
     let question = document.getElementById("question").value;
 
-    if (question === "趣味は？") {
+    if (question.includes("趣味")) {
         document.getElementById("reply").textContent =
             "趣味は音楽を聴くことです。";
-    } else if (question === "好きなものは？") {
+    } else if (question.includes("食べ物")) {
         document.getElementById("reply").textContent =
-            "ゲームです。";
-    } else if (question === "どこに住んでいますか？") {
+            "好きな食べ物はカレーです。";
+    } else if (question.includes("住んで")) {
         document.getElementById("reply").textContent =
             "愛知県に住んでいます。";
+    } else if (question.includes("好き")) {
+        document.getElementById("reply").textContent =
+            "ゲームが好きです。";
     } else {
         document.getElementById("reply").textContent =
             "その質問には、まだ答えられません。";
