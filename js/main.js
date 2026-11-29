@@ -22,36 +22,38 @@ function hasWord(question, words) {
 }
 
 function answer() {
-    let question = document.getElementById("question").value;
+    const question = document.getElementById("question").value;
+    const replyBox = document.getElementById("reply");
+
+    replyBox.classList.remove("unknown");
+
+    let message = "";
 
     if (hasWord(question, hobbyWords)) {
 
-        document.getElementById("reply").textContent =
-            "趣味は音楽を聴くことです。";
+        message = "趣味は音楽を聴くことです。";
 
     } else if (hasWord(question, foodWords) && question.includes("嫌い")) {
 
-        document.getElementById("reply").textContent =
-            "苦手な食べ物はさといもです。";
+        message = "苦手な食べ物はさといもです。";
 
     } else if (hasWord(question, foodWords)) {
 
-        document.getElementById("reply").textContent =
-            "好きな食べ物は寿司です。";
+        message = "好きな食べ物は寿司です。";
 
     } else if (hasWord(question, hometownWords)) {
 
-        document.getElementById("reply").textContent =
-            "愛知県に住んでいます。";
+        message = "愛知県に住んでいます。";
 
     } else if (question.includes("好き")) {
 
-        document.getElementById("reply").textContent =
-            "ゲームが好きです。";
+        message = "ゲームが好きです。";
 
     } else {
 
-        document.getElementById("reply").textContent =
-            "その質問には、まだ答えられません。";
+        message = "その質問には、まだ答えられません。";
+        replyBox.classList.add("unknown");
     }
+
+    replyBox.textContent = message;
 }
