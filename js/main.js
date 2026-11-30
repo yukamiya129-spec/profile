@@ -2,9 +2,13 @@ console.log("main.js を読み込みました");
 
 const hobbyWords = ["趣味", "好きなこと", "休みの日", "はまっている"];
 
-const foodWords = ["食べ物", "ごはん"];
+const foodWords = ["食べ物", "ごはん", "寿司","食べたい"];
 
 const hometownWords = ["住んで", "出身", "どこから"];
+
+const gameWords = ["ゲーム", "好きなゲーム"];
+
+const musicWords = ["音楽", "好きな音楽", "よく聞く曲"];
 
 function greet() {
     const name = document.getElementById("guest-name").value;
@@ -31,7 +35,7 @@ function answer() {
 
     if (hasWord(question, hobbyWords)) {
 
-        message = "趣味は音楽を聴くことです。";
+        message = "趣味はゲームをすることです。";
 
     } else if (hasWord(question, foodWords) && question.includes("嫌い")) {
 
@@ -45,14 +49,19 @@ function answer() {
 
         message = "愛知県に住んでいます。";
 
-    } else if (question.includes("好き")) {
+    } else if (hasWord(question, gameWords)) {
 
-        message = "ゲームが好きです。";
+        message = "LOLが好きです。";
+
+    } else if (hasWord(question, musicWords)) {
+
+        message = "ただ声一つです。";
 
     } else {
 
         message = "その質問には、まだ答えられません。";
         replyBox.classList.add("unknown");
+
     }
 
     replyBox.textContent = message;
