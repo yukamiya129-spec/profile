@@ -2,7 +2,7 @@ console.log("main.js を読み込みました");
 
 const hobbyWords = ["趣味", "好きなこと", "休みの日", "はまっている"];
 
-const foodWords = ["食べ物", "ごはん", "寿司","食べたい"];
+const foodWords = ["食べ物", "ごはん", "寿司", "食べたい"];
 
 const hometownWords = ["住んで", "出身", "どこから"];
 
@@ -10,59 +10,108 @@ const gameWords = ["ゲーム", "好きなゲーム"];
 
 const musicWords = ["音楽", "好きな音楽", "よく聞く曲"];
 
+const rules = [
+  { words: ["嫌いな食べ物", "苦手な食べ物"], reply: "苦手な食べ物はさといもです。" },
+  { words: hobbyWords, reply: "趣味はゲームをすることです。" },
+  { words: foodWords, reply: "好きな食べ物は寿司です。" },
+  { words: hometownWords, reply: "愛知県に住んでいます。" },
+  { words: gameWords, reply: "LOLが好きです。" },
+  { words: musicWords, reply: "ただ声一つです。" },
+  { words: ["好き"], reply: "LOLが好きです。" }
+];
+
 function greet() {
-    const name = document.getElementById("guest-name").value;
-    document.getElementById("reply").textContent =
-        name + "さん、こんにちは！自己紹介ページを見てくれてありがとう！";
+  const name = document.getElementById("guest-name").value;
+
+  document.getElementById("reply").textContent =
+    name + "さん、こんにちは！自己紹介ページを見てくれてありがとう！";
 }
 
 function hasWord(question, words) {
-    for (const word of words) {
-        if (question.includes(word)) {
-            return true;
-        }
+  for (const word of words) {
+    if (question.includes(word)) {
+      return true;
     }
-    return false;
+  }
+
+  return false;
+}
+
+function addMessage(text, who) {
+
+  const bubble = document.createElement("p");
+
+  bubble.textContent = text;
+
+  bubble.className = "bubble " + who;
+
+  document.getElementById("log").appendChild(bubble);
+}
+
+function findReply(question) {
+  for (const rule of rules) {
+    if (hasWord(question, rule.words)) {
+      return rule.reply;
+    }
+  }
+
+  return "";
 }
 
 function answer() {
-    const question = document.getElementById("question").value;
-    const replyBox = document.getElementById("reply");
+  const question = document.getElementById("question").value;
 
-    replyBox.classList.remove("unknown");
+  addMessage(question, "user");
 
-    let message = "";
+  const message = findReply(question);
 
-    if (hasWord(question, hobbyWords)) {
+  if (message === "") {
+    addMessage("その質問には、まだ答えられません。", "bot unknown");
+  } else {
+    addMessage(message, "bot");
+  }
+}
 
-        message = "趣味はゲームをすることです。";
+const weather = {
+  daily: {
+    time: ["2026-12-01", "2026-12-02"],
+    temperature_2m_max: [17.6, 11.2],
+    temperature_2m_min: [9.4, 6.6]
+  }
+};
 
-    } else if (hasWord(question, foodWords) && question.includes("嫌い")) {
+console.log(weather.daily.temperature_2m_max[0]);
+console.log(weather.daily.temperature_2m_min[1]);
 
-        message = "苦手な食べ物はさといもです。";
+const favorites = [
+  {
+    name: "LOL",
+    comment: "友達と遊べて楽しいから"
+  },
+  {
+    name: "寿司",
+    comment: "おいしいから"
+  },
+  {
+    name: "音楽",
+    comment: "気分転換になるから"
+  }
+];
 
-    } else if (hasWord(question, foodWords)) {
+const recommend = document.getElementById("recommend");
 
-        message = "好きな食べ物は寿司です。";
+for (const favorite of favorites) {
+  const card = document.createElement("div");
+  card.className = "card";
 
-    } else if (hasWord(question, hometownWords)) {
+  const title = document.createElement("h3");
+  title.textContent = favorite.name;
 
-        message = "愛知県に住んでいます。";
+  const text = document.createElement("p");
+  text.textContent = favorite.comment;
 
-    } else if (hasWord(question, gameWords)) {
+  card.appendChild(title);
+  card.appendChild(text);
 
-        message = "LOLが好きです。";
-
-    } else if (hasWord(question, musicWords)) {
-
-        message = "ただ声一つです。";
-
-    } else {
-
-        message = "その質問には、まだ答えられません。";
-        replyBox.classList.add("unknown");
-
-    }
-
-    replyBox.textContent = message;
+  recommend.appendChild(card);
 }

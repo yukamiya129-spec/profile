@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -7,29 +6,30 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
 <header>
-    <h1>kuroの自己紹介</h1>
-    <nav>
-          <a href="#favorite">好きなもの</a>
-          <a href="#reason">好きなものベスト3</a>
-          <a href="#form">感想を送る</a>
-          <a href="#ask">質問コーナー</a>
-    </nav>
+  <h1>kuroの自己紹介</h1>
+
+  <nav>
+    <a href="#favorite">好きなもの</a>
+    <a href="#reason">好きなものベスト3</a>
+    <a href="#form">感想を送る</a>
+    <a href="#ask">質問コーナー</a>
+  </nav>
 </header>
 
 <main>
+
   <p>愛知県に住んでいる1年生です。休日はゲームをしています。</p>
 
   <img src="img/photo.png" alt="自己紹介用の画像" width="300">
 
   <h2 id="favorite">好きなもの</h2>
-  <ul>
-    <li class="favorite">ゲーム</li>
-    <li>読書</li>
-    <li>音楽</li>
-  </ul>
+
+  <div id="recommend"></div>
 
   <h2 id="reason">好きなもの ベスト3</h2>
+
   <ol>
     <li>ゲーム</li>
     <li>音楽</li>
@@ -37,29 +37,34 @@
   </ol>
 
   <h2>おすすめサイト</h2>
+
   <p>
     <a href="https://youtu.be/Pwg0i0GSuF0?si=ZX9QGI1lgtJlZI4b">
-        おすすめ動画
+      おすすめ動画
     </a>
   </p>
 
   <h2>好きなものベスト3の理由</h2>
+
   <table>
     <tr>
       <th>順位</th>
       <th>好きなもの</th>
       <th>理由</th>
     </tr>
+
     <tr>
       <td>1</td>
       <td>ゲーム</td>
       <td>楽しいから</td>
     </tr>
+
     <tr>
       <td>2</td>
       <td>音楽</td>
       <td>気分が上がるから</td>
     </tr>
+
     <tr>
       <td>3</td>
       <td>読書</td>
@@ -68,12 +73,17 @@
   </table>
 
   <h2 id="form">このページの感想を送る</h2>
+
   <form method="get">
     <dl>
       <dt><label for="visitor-name">お名前</label></dt>
       <dd>
-        <input type="text" id="visitor-name" name="visitor-name"
-        required placeholder="お名前を入力してください">
+        <input
+          type="text"
+          id="visitor-name"
+          name="visitor-name"
+          required
+          placeholder="お名前を入力してください">
       </dd>
 
       <dt>いちばんよかったところ</dt>
@@ -84,34 +94,44 @@
       </dd>
 
       <dt><label for="comment">感想</label></dt>
-      <dd><textarea id="comment" name="comment" rows="4"></textarea></dd>
+      <dd>
+        <textarea id="comment" name="comment" rows="4"></textarea>
+      </dd>
     </dl>
+
     <button type="submit">送信する</button>
   </form>
 
-<!-- 質問コーナー -->
-<h2 id="ask">質問コーナー</h2>
+  <h2 id="ask">質問コーナー</h2>
 
-<p>名前を入れて、ボタンを押してください。</p>
+  <p>名前を入れて、ボタンを押してください。</p>
 
-<input type="text" id="guest-name" placeholder="名前を入力してください">
-<button onclick="greet()">あいさつする</button>
+  <input
+    type="text"
+    id="guest-name"
+    placeholder="名前を入力してください">
 
-<br><br>
+  <button onclick="greet()">あいさつする</button>
 
-<p>質問を入れて、ボタンを押してください。</p>
+  <br><br>
 
-<input type="text" id="question">
-<button onclick="answer()">質問する</button>
+  <p>質問を入れて、ボタンを押してください。</p>
 
-<p id="reply"></p>
+  <input type="text" id="question">
+
+  <button onclick="answer()">質問する</button>
+
+  <div id="log"></div>
+
+  <p id="reply"></p>
 
 </main>
 
 <footer>
-    © 2026 kuro
+  © 2026 kuro
 </footer>
 
 <script src="js/main.js"></script>
+
 </body>
 </html>
